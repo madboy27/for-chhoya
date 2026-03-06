@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ছোঁয়া</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600&family=Noto+Serif+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6f0;
+    --cream: #fef9f4;
+    --text: #2d2016;
+    --soft: #7a5c44;
+    --muted: #b89880;
+    --rose: #c9637a;
+    --blush: #f5d6dc;
+    --gold: #c9963a;
+    --light: #f9ede6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Serif Bengali', serif;
+    overflow-x: hidden;
+  }
+
+  /* petals */
+  #petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: 1rem;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10%  { opacity: .7; }
+    90%  { opacity: .4; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* progress */
+  #bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--rose), var(--gold)); width: 0; z-index: 100; transition: width .2s; }
+
+  /* scroll hint */
+  .hint {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-size: .75rem; color: var(--muted); letter-spacing: .1em;
+    animation: bob 2s ease-in-out infinite;
+    z-index: 50; transition: opacity .5s;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  @keyframes bob { 0%,100%{ transform: translateX(-50%) translateY(0); } 50%{ transform: translateX(-50%) translateY(-6px); } }
+
+  /* ── sections ── */
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .scene {
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1);
+  }
+  .scene.show { opacity: 1; transform: translateY(0); }
+
+  /* divider */
+  .divider {
+    width: 60px; height: 1px;
+    background: var(--muted);
+    margin: 1.8rem auto;
+    opacity: .5;
+  }
+  .divider.rose { background: var(--rose); }
+
+  /* emoji icon */
+  .icon { font-size: 2.8rem; display: block; margin-bottom: 1.2rem; }
+
+  /* headings */
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--rose);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  h2.dark { color: var(--text); }
+
+  /* body text */
+  p {
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: var(--soft);
+    font-weight: 400;
+  }
+  p strong { color: var(--text); font-weight: 600; }
+  p em { color: var(--rose); font-style: normal; }
+
+  /* quote style */
+  .quote {
+    font-size: 1.15rem;
+    line-height: 2.2;
+    color: var(--text);
+    font-weight: 500;
+    border-left: 3px solid var(--rose);
+    padding: 1rem 1.5rem;
+    background: var(--blush);
+    border-radius: 0 12px 12px 0;
+    text-align: left;
+    margin-top: 1.5rem;
+  }
+
+  /* section backgrounds */
+  #s1 { background: linear-gradient(180deg, #fff5ee 0%, var(--bg) 100%); }
+  #s2 { background: var(--cream); }
+  #s3 { background: linear-gradient(180deg, var(--bg) 0%, #fdf0f4 100%); }
+  #s4 { background: #fdf0f4; }
+  #s5 { background: linear-gradient(180deg, #fdf0f4 0%, var(--cream) 100%); }
+  #s6 { background: var(--cream); }
+
+  /* proposal section */
+  #s7 { background: linear-gradient(160deg, #fff0f4 0%, #fff8f0 100%); }
+  .name-tag {
+    display: inline-block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--rose);
+    letter-spacing: .05em;
+    margin-bottom: 1rem;
+  }
+  .big-line {
+    font-size: 1.3rem;
+    line-height: 2.2;
+    color: var(--text);
+    margin-bottom: .5rem;
+  }
+
+  /* buttons */
+  .btn-wrap { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: .85rem 2.2rem;
+    border: none; border-radius: 50px;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .25s;
+  }
+  .btn-yes {
+    background: var(--rose); color: #fff;
+    box-shadow: 0 4px 20px rgba(201,99,122,.35);
+  }
+  .btn-yes:hover { transform: scale(1.06); box-shadow: 0 6px 28px rgba(201,99,122,.5); }
+  .btn-no {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--muted);
+  }
+
+  /* result */
+  #s8 { background: linear-gradient(160deg, #fff0f4 0%, #fff8f0 100%); display: none; }
+  #s8.on { display: flex; }
+  .result-icon { font-size: 3.5rem; display: block; margin-bottom: 1.2rem; animation: pop .6s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes pop { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+  /* small ornament */
+  .orn { color: var(--gold); font-size: 1.3rem; letter-spacing: .5rem; display: block; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+<div id="bar"></div>
+<div class="hint" id="hint">↓ নিচে যাও</div>
+
+<!-- ── S1: শুরু ── -->
+<section id="s1">
+  <div class="scene" data-r>
+    <span class="orn">✦ ✦ ✦</span>
+    <span class="icon">🌸</span>
+    <h2>একটা গল্প আছে...</h2>
+    <div class="divider"></div>
+    <p>এই গল্পটা খুব সাধারণ।<br>
+    কিন্তু আমার কাছে এটা<br>
+    <em>সবচেয়ে দামি গল্প।</em></p>
+  </div>
+</section>
+
+<!-- ── S2: প্রথম দেখা ── -->
+<section id="s2">
+  <div class="scene" data-r>
+    <span class="icon">👀</span>
+    <h2>প্রথমবার যখন দেখলাম</h2>
+    <div class="divider"></div>
+    <p>মনে আছে সেই দিনটার কথা?<br>
+    আমি তখন জানতামও না<br>
+    যে এই মুখটা এতটা<br>
+    <em>মনে গেঁথে যাবে।</em></p>
+  </div>
+</section>
+
+<!-- ── S3: আস্তে আস্তে ── -->
+<section id="s3">
+  <div class="scene" data-r>
+    <span class="icon">🍂</span>
+    <h2 class="dark">তারপর ধীরে ধীরে...</h2>
+    <div class="divider rose"></div>
+    <p>কথা বলতে বলতে বুঝলাম,<br>
+    তোমার হাসি দেখলে আমার<br>
+    ভেতরে কোথাও কিছু একটা<br>
+    <em>নড়ে ওঠে।</em></p>
+    <div class="quote">
+      তোমার সাথে কথা বলা মানে<br>
+      সময়টা কোথায় চলে যায়<br>
+      টেরও পাই না।
+    </div>
+  </div>
+</section>
+
+<!-- ── S4: যখন বুঝলাম ── -->
+<section id="s4">
+  <div class="scene" data-r>
+    <span class="icon">🌙</span>
+    <h2>যেদিন বুঝলাম</h2>
+    <div class="divider rose"></div>
+    <p>একদিন তুমি ছিলে না পাশে,<br>
+    সেদিন বুঝলাম কতটা<br>
+    <em>অভ্যেস হয়ে গেছ</em><br>
+    আমার।</p>
+    <p style="margin-top:1.2rem">তুমি না থাকলে দিনটা<br>
+    কেমন যেন অসম্পূর্ণ লাগে।</p>
+  </div>
+</section>
+
+<!-- ── S5: তুমি কেন আলাদা ── -->
+<section id="s5">
+  <div class="scene" data-r>
+    <span class="icon">✨</span>
+    <h2>তুমি আলাদা কেন জানো?</h2>
+    <div class="divider"></div>
+    <p>কারণ তুমি শুধু ভালো না,<br>
+    তুমি <em>আমার কাছে</em> ভালো।</p>
+    <p style="margin-top:1.2rem">তোমার সাথে থাকলে<br>
+    নিজেকে একটু বেশি<br>
+    <em>ভালো মানুষ</em> মনে হয়।</p>
+  </div>
+</section>
+
+<!-- ── S6: সাহস করে ── -->
+<section id="s6">
+  <div class="scene" data-r>
+    <span class="icon">💌</span>
+    <h2 class="dark">তাই আজকে বলছি...</h2>
+    <div class="divider rose"></div>
+    <p>অনেকদিন ধরে<br>
+    মনে মনে বলেছি।<br>
+    আজকে সাহস করে<br>
+    <em>তোমাকে বলছি।</em></p>
+  </div>
+</section>
+
+<!-- ── S7: প্রপোজাল ── -->
+<section id="s7">
+  <div class="scene" data-r>
+    <span class="orn">❀ ❀ ❀</span>
+    <div class="name-tag">ছোঁয়া,</div>
+    <div class="big-line">তোমাকে <strong>ভালোবাসি।</strong></div>
+    <div class="big-line">আমার পাশে থাকবে?</div>
+    <div class="divider rose"></div>
+    <p style="color:var(--muted); font-size:.9rem">
+      প্রতিটা ভালো মুহূর্তে<br>
+      তোমাকেই চাই পাশে। 🌸
+    </p>
+    <div class="btn-wrap">
+      <button class="btn btn-yes" onclick="handleYes()">হ্যাঁ 💗</button>
+      <button class="btn btn-no" id="noBtn" onmouseover="flee()" ontouchstart="flee()">না</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── S8: রেজাল্ট ── -->
+<section id="s8">
+  <div class="scene" data-r>
+    <span class="result-icon">🌸</span>
+    <span class="orn">❀ ❀ ❀</span>
+    <h2>ছোঁয়া রাজি হয়েছে! 💗</h2>
+    <div class="divider rose"></div>
+    <p>এই মুহূর্তটা সারাজীবন<br>
+    মনে থাকবে।<br><br>
+    <em>তোমাকে ভালোবাসি,</em><br>
+    আজ থেকে, সবসময়। 🌸</p>
+  </div>
+</section>
+
+<script>
+// petals
+const pc = document.getElementById('petals');
+const emojis = ['🌸','🌺','🌼','✿','❀'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  p.style.left = Math.random() * 100 + '%';
+  p.style.fontSize = (.6 + Math.random() * .8) + 'rem';
+  p.style.animationDuration = (10 + Math.random() * 15) + 's';
+  p.style.animationDelay = (Math.random() * 15) + 's';
+  pc.appendChild(p);
+}
+
+// reveal
+const scenes = document.querySelectorAll('[data-r]');
+const bar = document.getElementById('bar');
+const hint = document.getElementById('hint');
+
+function check() {
+  const wh = window.innerHeight;
+  scenes.forEach(s => { if (s.getBoundingClientRect().top < wh * .85) s.classList.add('show'); });
+  const total = document.body.scrollHeight - wh;
+  bar.style.width = Math.min(100, window.scrollY / total * 100) + '%';
+  hint.style.opacity = window.scrollY > 60 ? '0' : '1';
+}
+window.addEventListener('scroll', check, { passive: true });
+check();
+
+// no flee
+let hits = 0;
+function flee() {
+  hits++;
+  const btn = document.getElementById('noBtn');
+  if (hits >= 4) { btn.style.display = 'none'; return; }
+  btn.style.transition = 'transform .4s cubic-bezier(.34,1.56,.64,1)';
+  btn.style.transform = `translate(${(Math.random()-.5)*240}px,${(Math.random()-.5)*160}px)`;
+}
+
+// yes
+function handleYes() {
+  document.getElementById('s7').style.display = 'none';
+  const s8 = document.getElementById('s8');
+  s8.classList.add('on');
+  setTimeout(() => { s8.scrollIntoView({ behavior: 'smooth' }); setTimeout(check, 400); }, 100);
+}
+</script>
+</body>
+</html>
